@@ -1,0 +1,45 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '6.0.36'
+}
+version = '1.0.0'
+group = 'dev.limea'
+base.archivesName = 'limea-1.20.1'
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+    runs {
+        configureEach {
+            workingDirectory project.file('run')
+            mods { limea { source sourceSets.main } }
+        }
+        client {}
+        server { args '--nogui' }
+    }
+}
+repositories {
+    maven {
+        url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
+        content { includeGroup 'software.bernie.geckolib' }
+    }
+    mavenCentral()
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.2.0'
+    implementation fg.deobf('software.bernie.geckolib:geckolib-forge-1.20.1:4.4.9')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+jar.finalizedBy('reobfJar')
+
+// Enable the additional test sources only when explicitly running the game tests.
+if (project.hasProperty('gameTests')) {
+    sourceSets.main.java.srcDir('src/gameTest/java')
+    sourceSets.main.resources.srcDir('src/gameTest/resources')
+    minecraft.runs {
+        gameTestServer {
+            property 'forge.enabledGameTestNamespaces', 'limea'
+            property 'forge.gameTestServer', 'true'
+            workingDirectory project.file('run-gametest')
+        }
+    }
+}

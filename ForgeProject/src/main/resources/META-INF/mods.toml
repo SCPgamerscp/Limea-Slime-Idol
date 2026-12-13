@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="limea"
+version="1.0.0"
+displayName="Limea • Slime Idol"
+description='''A slime idol boss encounter with a three-act live show and an encore.'''
+
+[[dependencies.limea]]
+modId="forge"
+mandatory=true
+versionRange="[47.2.0,48)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.limea]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
+[[dependencies.limea]]
+modId="geckolib"
+mandatory=true
+versionRange="[4.4.9,5)"
+ordering="AFTER"
+side="BOTH"
