@@ -24,6 +24,14 @@ public final class Check {
   });
   h.runAfterDelay(119,()->{h.assertTrue(b.isRemoved(),"death cleanup");h.succeed();});
  }
+ @GameTest(template="room",batch="potion_scaling")
+ public static void potionScalingAboveTwenty(GameTestHelper h){
+  h.assertTrue(PotionScaling.amplifyDamage(2f,20)==4_194_304f,"level 21 attack");
+  h.assertTrue(PotionScaling.amplifyDamage(1f,32)==8_589_934_592f,"level 33 does not wrap a shift");
+  h.assertTrue(Float.isFinite(PotionScaling.amplifyDamage(1f,255)),"highest command level stays finite");
+  h.assertTrue(PotionScaling.reduceDamage(1f,20)<PotionScaling.reduceDamage(1f,19),"level 21 armor");
+  h.succeed();
+ }
  @GameTest(template="room",batch="splitting")
  public static void split(GameTestHelper h){
   var box=new net.minecraft.world.phys.AABB(h.absolutePos(new net.minecraft.core.BlockPos(2,2,2))).inflate(24);
