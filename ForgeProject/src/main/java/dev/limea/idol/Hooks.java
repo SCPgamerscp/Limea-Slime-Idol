@@ -37,15 +37,13 @@ public final class Hooks {
         if(e.getSource().getEntity() instanceof LivingEntity att&&att.hasEffect(Limea.AMP.get())){
             var inst=att.getEffect(Limea.AMP.get());
             if(inst!=null){
-                int lv=Math.min(inst.getAmplifier()+1,20);
-                e.setAmount(e.getAmount()*(float)(1<<lv));
+                e.setAmount(PotionScaling.amplifyDamage(e.getAmount(),inst.getAmplifier()));
             }
         }
         if(e.getEntity().hasEffect(Limea.SLIME_ARMOR.get())){
             var inst=e.getEntity().getEffect(Limea.SLIME_ARMOR.get());
             if(inst!=null){
-                int lv=Math.min(inst.getAmplifier()+1,20);
-                e.setAmount(e.getAmount()*(float)Math.pow(0.2,lv));
+                e.setAmount(PotionScaling.reduceDamage(e.getAmount(),inst.getAmplifier()));
             }
         }
         if(e.getEntity() instanceof Idol)e.setAmount(e.getAmount()*.25f);
